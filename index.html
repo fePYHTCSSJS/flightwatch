@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="wRwvJl_pwUZSrshzDdZEyiyoOL6zrlEtlS4IKAECt_c" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FlightWatch — Monitor de Voos em Tempo Real</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -36,7 +37,7 @@
     flex-direction: column;
   }
 
- 
+  /* RADAR GRID BG */
   body::after {
     content: '';
     position: fixed;
@@ -49,6 +50,7 @@
     z-index: 0;
   }
 
+  /* HEADER */
   header {
     display: flex;
     align-items: center;
@@ -119,7 +121,7 @@
   .header-time strong { display: block; font-size: 18px; color: var(--accent); }
   .header-time small { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
 
-  
+  /* SEARCH BAR */
   .search-bar {
     background: rgba(8,12,16,0.95);
     border-bottom: 1px solid var(--border);
@@ -159,7 +161,7 @@
   .filter-btn:hover, .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
   .search-info { font-size: 11px; color: var(--muted); font-family: var(--font-mono); margin-left: auto; }
 
-  
+  /* LAYOUT */
   .main-layout {
     display: grid;
     grid-template-columns: 1fr 320px;
@@ -169,14 +171,14 @@
     z-index: 10;
   }
 
-  
+  /* MAP */
   #map {
     width: 100%; height: 100%;
   }
   .leaflet-container { background: #060a0f !important; }
   .leaflet-tile { filter: invert(1) hue-rotate(200deg) saturate(0.5) brightness(0.65); }
 
-  
+  /* PLANE ICON */
   .plane-icon {
     font-size: 16px;
     line-height: 1;
@@ -185,7 +187,7 @@
     filter: drop-shadow(0 0 4px var(--accent));
   }
 
-
+  /* POPUP */
   .leaflet-popup-content-wrapper {
     background: var(--surface) !important;
     border: 1px solid var(--accent) !important;
@@ -219,7 +221,7 @@
   .popup-label { font-size: 9px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
   .popup-val { font-size: 13px; color: #fff; }
 
-  
+  /* RIGHT PANEL */
   .right-panel {
     border-left: 1px solid var(--border);
     background: var(--bg);
@@ -439,7 +441,7 @@
 
 <div class="main-layout">
 
-
+  
   <div style="position:relative">
     <div id="map"></div>
     <div class="loading-overlay" id="map-loading">
@@ -559,7 +561,7 @@ async function fetchFlights() {
 
 
 function processFlights(states) {
- 
+  
   return states
     .filter(s => s[5] && s[6] && !s[8]) 
     .map(s => ({
@@ -754,11 +756,12 @@ async function loadFlights() {
   const states = await fetchFlights();
 
   if (states === null) {
-
+   
     document.getElementById('update-status').innerHTML =
       '<div class="sdot red"></div>OpenSky temporariamente indisponível';
     document.getElementById('map-loading').style.display = 'none';
 
+  
     loadDemo();
     return;
   }
@@ -805,6 +808,7 @@ document.getElementById('search-input').addEventListener('input', () => {
   renderMarkers();
   updateStats();
 });
+
 
 loadFlights();
 setInterval(loadFlights, 15000);
